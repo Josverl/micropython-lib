@@ -83,6 +83,11 @@ QoS 0 and 1 are supported for both publish and subscribe. QoS2 isn't
 supported to keep code size small. Besides ClientID, only "clean
 session" parameter is supported for connect as of now.
 
+The client uses MQTT 3.1.1. Invalid fixed-header flags in received PUBACK,
+SUBACK, UNSUBACK or PINGRESP packets close the network connection and raise
+``MQTTException("Invalid MQTT fixed-header flags", header_byte)``. These
+protocol errors are not automatically retried by ``umqtt.robust``.
+
 
 MQTT client with automatic reconnect
 ------------------------------------

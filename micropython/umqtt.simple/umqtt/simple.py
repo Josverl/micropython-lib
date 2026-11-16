@@ -199,11 +199,17 @@ class MQTTClient:
             return None
         if res == b"":
             raise OSError(-1)
+        op = res[0]
+        # MQTT 3.1.1 section 2.2.2 requires zero flags for these packets.
+        if op & 0xF0 in (0x40, 0x90, 0xB0, 0xD0) and op & 0x0F:
+            sock = self.sock
+            self.sock = None
+            sock.close()
+            raise MQTTException("Invalid MQTT fixed-header flags", op)
         if res == b"\xd0":  # PINGRESP
             sz = self.sock.read(1)[0]
             assert sz == 0
             return None
-        op = res[0]
         if op & 0xF0 != 0x30:
             return op
         sz = self._recv_len()

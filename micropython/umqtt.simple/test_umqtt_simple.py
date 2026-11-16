@@ -6,6 +6,7 @@ class Socket:
     def __init__(self, read_data=b""):
         self._write_buffer = io.BytesIO()
         self._read_buffer = io.BytesIO(read_data)
+        self.closed = False
 
     def write(self, buf, length=None):
         if length is None:
@@ -25,7 +26,7 @@ class Socket:
         pass
 
     def close(self):
-        pass
+        self.closed = True
 
 
 sys.path.insert(0, "micropython/umqtt.simple")
@@ -138,9 +139,89 @@ def test_connect_none_connack_raises():
         _restore_mqtt_socket(orig)
 
 
+def test_invalid_ack_flags():
+    for header, body in (
+        (0x40, b"\x02\x00\x01"),
+        (0x90, b"\x03\x00\x01\x00"),
+        (0xB0, b"\x02\x00\x01"),
+        (0xD0, b"\x00"),
+    ):
+        for flags in range(1, 16):
+            c = make_client(bytes((header | flags,)) + body)
+            sock = c.sock
+            try:
+                if header == 0x40:
+                    c.publish(b"topic", b"msg", qos=1)
+                elif header == 0x90:
+                    c.subscribe(b"topic")
+                elif header == 0xB0:
+                    c.unsubscribe(b"topic")
+                else:
+                    c.check_msg()
+                assert False, "expected MQTTException"
+            except MQTTException as e:
+                assert e.args == ("Invalid MQTT fixed-header flags", header | flags)
+            assert sock.closed
+            assert c.sock is None
+            assert sock._read_buffer.read() == body
+            out = sock._write_buffer.getvalue()
+            if header == 0x40:
+                assert out == b"\x32\x0c\x00\x05topic\x00\x01msg", out
+            elif header == 0x90:
+                assert out == b"\x82\x0a\x00\x01\x00\x05topic\x00", out
+            elif header == 0xB0:
+                assert out == b"\xa2\x09\x00\x01\x00\x05topic", out
+            else:
+                assert out == b"", out
+
+
+def test_valid_puback_and_pingresp():
+    c = make_client(b"\x40\x02\x00\x01\xd0\x00")
+    sock = c.sock
+    c.publish(b"topic", b"msg", qos=1)
+    assert c.check_msg() is None
+    assert not sock.closed
+    assert c.sock is sock
+    assert sock._read_buffer.read() == b""
+
+
+def test_publish_flags_while_subscribing():
+    for header in (0x30, 0x31, 0x32, 0x33, 0x3A, 0x3B):
+        body = b"\x00\x01t"
+        if header & 6:
+            body += b"\x00\x07"
+        body += b"msg"
+        c = make_client(bytes((header, len(body))) + body + b"\x90\x03\x00\x01\x00")
+        received = []
+        c.set_callback(lambda topic, msg: received.append((topic, msg)))
+        c.subscribe(b"topic")
+        assert received == [(b"t", b"msg")]
+        out = c.sock._write_buffer.getvalue()
+        if header & 6:
+            assert out[-4:] == b"\x40\x02\x00\x07", out
+        assert not c.sock.closed
+        assert c.sock._read_buffer.read() == b""
+
+
+def test_subscription_failure_keeps_connection():
+    c = make_client(b"\x90\x03\x00\x01\x80")
+    sock = c.sock
+    try:
+        c.subscribe(b"topic")
+        assert False, "expected MQTTException"
+    except MQTTException as e:
+        assert e.args == (0x80,)
+    assert not sock.closed
+    assert c.sock is sock
+
+
 test_subscribe_short_topic()
 test_subscribe_long_topic()
 test_unsubscribe_long_topic()
 test_connect_ok()
 test_connect_short_connack_raises()
 test_connect_none_connack_raises()
+test_invalid_ack_flags()
+test_valid_puback_and_pingresp()
+test_publish_flags_while_subscribing()
+test_subscription_failure_keeps_connection()
