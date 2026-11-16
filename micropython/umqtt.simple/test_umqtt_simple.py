@@ -160,7 +160,7 @@ def test_invalid_ack_flags():
                     c.check_msg()
                 assert False, "expected MQTTException"
             except MQTTException as e:
-                assert e.args == ("Invalid MQTT fixed-header flags", header | flags)
+                assert e.args == (-2, header | flags)
             assert sock.closed
             assert c.sock is None
             assert sock._read_buffer.read() == body

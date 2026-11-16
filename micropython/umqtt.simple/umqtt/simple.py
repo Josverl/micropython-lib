@@ -205,7 +205,7 @@ class MQTTClient:
             sock = self.sock
             self.sock = None
             sock.close()
-            raise MQTTException("Invalid MQTT fixed-header flags", op)
+            raise MQTTException(-2, op)
         if res == b"\xd0":  # PINGRESP
             sz = self.sock.read(1)[0]
             assert sz == 0

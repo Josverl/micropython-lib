@@ -85,7 +85,7 @@ session" parameter is supported for connect as of now.
 
 The client uses MQTT 3.1.1. Invalid fixed-header flags in received PUBACK,
 SUBACK, UNSUBACK or PINGRESP packets close the network connection and raise
-``MQTTException("Invalid MQTT fixed-header flags", header_byte)``. These
+``MQTTException(-2, header_byte)`` (invalid fixed-header flags). These
 protocol errors are not automatically retried by ``umqtt.robust``.
 
 
