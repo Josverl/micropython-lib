@@ -34,16 +34,16 @@
     },
     {
       "name": "aioble",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.6.1"
+          "0.6.2"
         ],
         "6": [
-          "0.6.1"
+          "0.6.2"
         ]
       },
       "path": "micropython/bluetooth/aioble"
@@ -130,16 +130,16 @@
     },
     {
       "name": "aioble-security",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.2.0"
+          "0.2.1"
         ],
         "6": [
-          "0.2.0"
+          "0.2.1"
         ]
       },
       "path": "micropython/bluetooth/aioble-security"
@@ -178,32 +178,32 @@
     },
     {
       "name": "aiohttp",
-      "version": "0.0.7",
+      "version": "0.0.8",
       "author": "",
       "description": "HTTP client module for MicroPython asyncio module",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.0.7"
+          "0.0.8"
         ],
         "6": [
-          "0.0.7"
+          "0.0.8"
         ]
       },
       "path": "python-ecosys/aiohttp"
     },
     {
       "name": "aiorepl",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": "",
       "description": "Provides an asynchronous REPL that can run concurrently with an asyncio, also allowing await expressions.",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.2.3"
+          "0.2.4"
         ],
         "6": [
-          "0.2.3"
+          "0.2.4"
         ]
       },
       "path": "micropython/aiorepl"
@@ -226,32 +226,32 @@
     },
     {
       "name": "base64",
-      "version": "3.3.6",
+      "version": "3.3.7",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "3.3.6"
+          "3.3.7"
         ],
         "6": [
-          "3.3.6"
+          "3.3.7"
         ]
       },
       "path": "python-stdlib/base64"
     },
     {
       "name": "binascii",
-      "version": "2.4.1",
+      "version": "2.5.0",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "2.4.1"
+          "2.5.0"
         ],
         "6": [
-          "2.4.1"
+          "2.5.0"
         ]
       },
       "path": "python-stdlib/binascii"
@@ -434,16 +434,16 @@
     },
     {
       "name": "curses.ascii",
-      "version": "3.4.3",
+      "version": "3.4.4",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "3.4.3"
+          "3.4.4"
         ],
         "6": [
-          "3.4.3"
+          "3.4.4"
         ]
       },
       "path": "python-stdlib/curses.ascii"
@@ -498,16 +498,16 @@
     },
     {
       "name": "errno",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.2.0"
+          "0.3.0"
         ],
         "6": [
-          "0.2.0"
+          "0.3.0"
         ]
       },
       "path": "python-stdlib/errno"
@@ -546,16 +546,16 @@
     },
     {
       "name": "functools",
-      "version": "0.0.7",
+      "version": "0.1.0",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.0.7"
+          "0.1.0"
         ],
         "6": [
-          "0.0.7"
+          "0.1.0"
         ]
       },
       "path": "python-stdlib/functools"
@@ -786,16 +786,16 @@
     },
     {
       "name": "iperf3",
-      "version": "0.1.5",
+      "version": "0.2.0",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.1.5"
+          "0.2.0"
         ],
         "6": [
-          "0.1.5"
+          "0.2.0"
         ]
       },
       "path": "python-ecosys/iperf3"
@@ -1042,16 +1042,16 @@
     },
     {
       "name": "mip",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "author": "",
       "description": "On-device package installer for network-capable boards",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.5.0"
+          "0.5.1"
         ],
         "6": [
-          "0.5.0"
+          "0.5.1"
         ]
       },
       "path": "micropython/mip"
@@ -1106,16 +1106,16 @@
     },
     {
       "name": "ntptime",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "author": "",
       "description": "NTP client.",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.2.0"
+          "0.2.2"
         ],
         "6": [
-          "0.2.0"
+          "0.2.2"
         ]
       },
       "path": "micropython/net/ntptime"
@@ -1314,32 +1314,32 @@
     },
     {
       "name": "requests",
-      "version": "1.0.2",
+      "version": "1.1.1",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "1.0.2"
+          "1.1.1"
         ],
         "6": [
-          "1.0.2"
+          "1.1.1"
         ]
       },
       "path": "python-ecosys/requests"
     },
     {
       "name": "sdcard",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "",
       "description": "SDCard block device driver.",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.2.0"
+          "0.2.1"
         ],
         "6": [
-          "0.2.0"
+          "0.2.1"
         ]
       },
       "path": "micropython/drivers/storage/sdcard"
@@ -1586,16 +1586,16 @@
     },
     {
       "name": "uaiohttpclient",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "author": "",
       "description": "HTTP client module for MicroPython asyncio module",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.5.2"
+          "0.5.3"
         ],
         "6": [
-          "0.5.2"
+          "0.5.3"
         ]
       },
       "path": "micropython/uaiohttpclient"
@@ -1618,16 +1618,16 @@
     },
     {
       "name": "udnspkt",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "",
       "description": "Make and parse DNS packets (Sans I/O approach).",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.1.0"
+          "0.2.0"
         ],
         "6": [
-          "0.1.0"
+          "0.2.0"
         ]
       },
       "path": "micropython/udnspkt"
@@ -1650,16 +1650,16 @@
     },
     {
       "name": "umqtt.simple",
-      "version": "1.7.1",
+      "version": "1.8.1",
       "author": "",
       "description": "Lightweight MQTT client for MicroPython.",
       "license": "MIT",
       "versions": {
         "py": [
-          "1.7.1"
+          "1.8.1"
         ],
         "6": [
-          "1.7.1"
+          "1.8.1"
         ]
       },
       "path": "micropython/umqtt.simple"
@@ -1762,16 +1762,16 @@
     },
     {
       "name": "usb-device-cdc",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.1.3"
+          "0.1.4"
         ],
         "6": [
-          "0.1.3"
+          "0.1.4"
         ]
       },
       "path": "micropython/usb/usb-device-cdc"
@@ -1810,16 +1810,16 @@
     },
     {
       "name": "usb-device-midi",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.1.0"
+          "0.1.1"
         ],
         "6": [
-          "0.1.0"
+          "0.1.1"
         ]
       },
       "path": "micropython/usb/usb-device-midi"
@@ -1871,6 +1871,22 @@
         ]
       },
       "path": "python-stdlib/uu"
+    },
+    {
+      "name": "uuid",
+      "version": "0.1.0",
+      "author": "",
+      "description": "",
+      "license": "MIT",
+      "versions": {
+        "py": [
+          "0.1.0"
+        ],
+        "6": [
+          "0.1.0"
+        ]
+      },
+      "path": "python-stdlib/uuid"
     },
     {
       "name": "venv",
@@ -1953,6 +1969,22 @@
       "path": "micropython/xmltok"
     },
     {
+      "name": "zipfile",
+      "version": "0.1.0",
+      "author": "",
+      "description": "",
+      "license": "MIT",
+      "versions": {
+        "py": [
+          "0.1.0"
+        ],
+        "6": [
+          "0.1.0"
+        ]
+      },
+      "path": "python-stdlib/zipfile"
+    },
+    {
       "name": "zlib",
       "version": "1.0.0",
       "author": "",
@@ -1970,5 +2002,5 @@
     }
   ],
   "v": 2,
-  "updated": 1784150423
+  "updated": 1796117747
 }
