@@ -242,16 +242,16 @@
     },
     {
       "name": "binascii",
-      "version": "2.4.1",
+      "version": "2.5.0",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "2.4.1"
+          "2.5.0"
         ],
         "6": [
-          "2.4.1"
+          "2.5.0"
         ]
       },
       "path": "python-stdlib/binascii"
@@ -434,16 +434,16 @@
     },
     {
       "name": "curses.ascii",
-      "version": "3.4.3",
+      "version": "3.4.4",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "3.4.3"
+          "3.4.4"
         ],
         "6": [
-          "3.4.3"
+          "3.4.4"
         ]
       },
       "path": "python-stdlib/curses.ascii"
@@ -498,16 +498,16 @@
     },
     {
       "name": "errno",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.2.0"
+          "0.3.0"
         ],
         "6": [
-          "0.2.0"
+          "0.3.0"
         ]
       },
       "path": "python-stdlib/errno"
@@ -546,16 +546,16 @@
     },
     {
       "name": "functools",
-      "version": "0.0.7",
+      "version": "0.1.0",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.0.7"
+          "0.1.0"
         ],
         "6": [
-          "0.0.7"
+          "0.1.0"
         ]
       },
       "path": "python-stdlib/functools"
@@ -786,16 +786,16 @@
     },
     {
       "name": "iperf3",
-      "version": "0.1.5",
+      "version": "0.2.0",
       "author": "",
       "description": "",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.1.5"
+          "0.2.0"
         ],
         "6": [
-          "0.1.5"
+          "0.2.0"
         ]
       },
       "path": "python-ecosys/iperf3"
@@ -1042,16 +1042,16 @@
     },
     {
       "name": "mip",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "author": "",
       "description": "On-device package installer for network-capable boards",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.5.0"
+          "0.5.1"
         ],
         "6": [
-          "0.5.0"
+          "0.5.1"
         ]
       },
       "path": "micropython/mip"
@@ -1330,16 +1330,16 @@
     },
     {
       "name": "sdcard",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": "",
       "description": "SDCard block device driver.",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.2.0"
+          "0.2.1"
         ],
         "6": [
-          "0.2.0"
+          "0.2.1"
         ]
       },
       "path": "micropython/drivers/storage/sdcard"
@@ -1618,16 +1618,16 @@
     },
     {
       "name": "udnspkt",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": "",
       "description": "Make and parse DNS packets (Sans I/O approach).",
       "license": "MIT",
       "versions": {
         "py": [
-          "0.1.0"
+          "0.2.0"
         ],
         "6": [
-          "0.1.0"
+          "0.2.0"
         ]
       },
       "path": "micropython/udnspkt"
@@ -2002,5 +2002,5 @@
     }
   ],
   "v": 2,
-  "updated": 1793618868
+  "updated": 1796117584
 }
