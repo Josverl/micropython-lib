@@ -88,3 +88,29 @@ MQTT client with automatic reconnect
 There's a separate `umqtt.robust` module which builds on `umqtt.simple`
 and adds automatic reconnect support in case of network errors.
 Please see its documentation for further details.
+
+
+Local Mosquitto integration tests
+--------------------------------
+
+From the repository root, run::
+
+    bash tools/test_mqtt_mosquitto.sh
+
+This requires a running Docker daemon, Bash, GNU ``timeout``, and a MicroPython
+Unix executable. By default, the runner uses
+``../../ports/unix/build-standard/micropython`` relative to the repository root.
+To use another build::
+
+    MICROPYTHON=/absolute/path/to/micropython bash tools/test_mqtt_mosquitto.sh
+
+The runner downloads ``eclipse-mosquitto:2`` if needed, starts an authenticated
+broker on an automatically assigned localhost-only port, and tests the workspace
+versions of both ``umqtt.simple`` and ``umqtt.robust``. It removes its container
+and temporary files on exit, leaving Docker running.
+
+Scenarios cover UTF-8 connection fields, topics and payloads, QoS 0 and 1,
+binary payloads, packet-length boundaries, subscriptions, retained last wills,
+Home Assistant discovery payloads from issue #746, and automatic reconnection
+with persistent sessions. The MicroPython test process has a 60-second timeout;
+broker logs are printed on failure and checked for malformed-packet errors.
