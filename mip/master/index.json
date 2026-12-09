@@ -1650,16 +1650,16 @@
     },
     {
       "name": "umqtt.simple",
-      "version": "1.8.2",
+      "version": "1.8.1",
       "author": "",
       "description": "Lightweight MQTT client for MicroPython.",
       "license": "MIT",
       "versions": {
         "py": [
-          "1.8.2"
+          "1.8.1"
         ],
         "6": [
-          "1.8.2"
+          "1.8.1"
         ]
       },
       "path": "micropython/umqtt.simple"
@@ -2002,5 +2002,5 @@
     }
   ],
   "v": 2,
-  "updated": 1796831321
+  "updated": 1796831357
 }
