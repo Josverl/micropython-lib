@@ -129,6 +129,47 @@ def test_home_assistant():
     print("PASS: json.dumps Unicode payloads followed by an ASCII message")
 
 
+def test_ascii_lengths():
+    received = []
+    subscriber = new_client("issue994-subscriber")
+    subscriber.set_callback(lambda topic, msg: received.append((topic, msg)))
+    subscriber.connect(timeout=5)
+    subscriber.subscribe("ascii994/#", qos=1)
+    publisher = new_client("issue994-publisher")
+    publisher.connect(timeout=5)
+    pattern = "".join(chr(i) for i in range(32, 127))
+    topics = (
+        "ascii994/t",
+        "ascii994/sensors/blinktaeller/28cdc101dd54/mqtt_as",
+        "ascii994/" + "t" * 391,
+    )
+    for topic in topics:
+        for qos in (0, 1):
+            lengths = list(range(120, 131))
+            lengths.extend((1024, 20000))
+            overhead = 2 + len(topic) + 2 * qos
+            # Cross the one-byte and two-byte Remaining Length boundaries.
+            for remaining in (127, 128, 16383, 16384):
+                length = remaining - overhead
+                if length >= 0 and length not in lengths:
+                    lengths.append(length)
+            for length in lengths:
+                payload = (pattern * ((length + len(pattern) - 1) // len(pattern)))[:length]
+                expected = (topic.encode(), payload.encode())
+                for arg in (payload, payload.encode()):
+                    publisher.publish(topic, arg, qos=qos)
+                    subscriber.wait_msg()
+                    assert received.pop() == expected, (len(topic), length, qos)
+            print("PASS: issue #994 ASCII lengths, topic bytes", len(topic), "QoS", qos)
+    publisher.publish(topics[0], b"after-long-message", qos=1)
+    subscriber.wait_msg()
+    assert received.pop() == (topics[0].encode(), b"after-long-message")
+    print("PASS: ASCII str/bytes payloads 120-130 bytes, length boundaries and up to 20000 bytes")
+    for c in (publisher, subscriber):
+        c.disconnect()
+        c.sock = None
+
+
 def disconnect_at_broker(client_id):
     replacement = new_client(client_id)
     assert replacement.connect(clean_session=False, timeout=5) == 1
@@ -198,6 +239,7 @@ def test_robust():
 try:
     test_simple()
     test_home_assistant()
+    test_ascii_lengths()
     test_robust()
 finally:
     for c in clients:
